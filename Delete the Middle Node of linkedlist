@@ -1,0 +1,12 @@
+class Solution:
+    def deleteMiddle(self, head: ListNode | None) -> ListNode | None:
+        if head.next is None:
+            return None
+            
+        p1, p2 = head, head.next.next
+        while p2 and p2.next:
+            p1 = p1.next
+            p2 = p2.next.next
+
+        p1.next = p1.next.next
+        return head 
