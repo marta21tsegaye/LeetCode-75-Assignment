@@ -1,0 +1,8 @@
+class Solution:
+    def findMaxAverage(self, nums: list[int], k: int) -> float:
+        result = sum(nums[0:k])
+        maximum = result
+        for i in range(k, len(nums)):
+            result += nums[i] - nums[i-k]
+            maximum = max(maximum, result)
+        return maximum/k
