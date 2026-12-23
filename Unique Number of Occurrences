@@ -1,0 +1,7 @@
+from collections import defaultdict
+class Solution:
+    def uniqueOccurrences(self, arr: list[int]) -> bool:
+        count = defaultdict(int)
+        for n in arr:
+            count[n] += 1
+        return len(set(count.values())) == len(count)
