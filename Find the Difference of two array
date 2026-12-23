@@ -1,0 +1,11 @@
+class Solution:
+    def findDifference(self, nums1: list[int], nums2: list[int]) -> list[list[int]]:
+        result1 = set()
+        result2 = set()
+        for n in nums1:
+            if n not in set(nums2):
+                result1.add(n)
+        for m in nums2:
+            if m not in set(nums1):
+                result2.add(m)
+        return [list(result1), list(result2)]
