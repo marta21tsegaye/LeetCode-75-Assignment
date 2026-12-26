@@ -1,0 +1,15 @@
+class Solution:
+    def longestOnes(self, nums: list[int], k: int) -> int:
+        max_windows = 0
+        number_zeros = 0
+        pointer = 0
+        for i in range(len(nums)):
+            if nums[i] == 0:
+                number_zeros += 1
+            while number_zeros > k:
+                if nums[pointer] == 0:
+                    number_zeros -= 1
+                pointer += 1
+            window = i - pointer + 1
+            max_windows = max(max_windows, window)
+        return max_windows
