@@ -1,0 +1,18 @@
+class Solution:
+    def compress(self, chars: list[str]) -> int:
+        insert = 0
+        i = 0
+        while i < len(chars):
+            group = chars[i]
+            start = i
+            while i < len(chars) and chars[i] == group:
+                i += 1
+            count = i - start
+
+            chars[insert] = group
+            insert += 1
+            if count > 1:
+                for digit in str(count):
+                    chars[insert] = digit
+                    insert += 1
+        return insert
