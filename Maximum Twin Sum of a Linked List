@@ -1,0 +1,22 @@
+class Solution:
+    def pairSum(self, head: ListNode | None) -> int:
+        slow, fast = head, head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+
+        previous = None
+        current = slow
+        while current:
+            Next = current.next
+            current.next = previous
+            previous = current
+            current = Next
+
+        best = 0
+        first, second = head, previous
+        while second:
+            best = max(best, first.val + second.val)
+            first = first.next
+            second = second.next
+        return best
