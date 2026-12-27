@@ -1,0 +1,13 @@
+class Solution:
+    def oddEvenList(self, head: ListNode | None) -> ListNode | None:
+        if head is None:
+            return head
+        odd, even = head, head.next
+        evenList = even
+        while even and even.next:
+            odd.next = even.next
+            odd = odd.next
+            even.next = even.next.next
+            even = even.next
+        odd.next = evenList
+        return head
