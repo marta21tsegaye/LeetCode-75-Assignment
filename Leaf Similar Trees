@@ -1,0 +1,15 @@
+class Solution:
+    def leafSimilar(self, root1: TreeNode | None, root2: TreeNode | None) -> bool:
+        def leaf(node, leaves):
+            if node is None:
+                return
+            if node.left is None and node.right is None:
+                leaves.append(node.val)
+                return
+            leaf(node.left, leaves)
+            leaf(node.right, leaves)
+
+        a, b = [], []
+        leaf(root1, a)
+        leaf(root2, b)
+        return a == b
