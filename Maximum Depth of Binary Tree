@@ -3,7 +3,7 @@ class Solution:
         if root is None:
             return 0
 
-        stack = [(root, 1)
+        stack = [(root, 1)]
         result = 0
 
         while stack:
