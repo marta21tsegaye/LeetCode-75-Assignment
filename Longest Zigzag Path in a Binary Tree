@@ -1,0 +1,18 @@
+class Solution:
+    def longestZigZag(self, root: TreeNode | None) -> int:
+        best = 0
+
+        def dfs(node, go_left, length):
+            nonlocal best
+            if node is None:
+                return
+            best = max(best, length)
+            if go_left:
+                dfs(node.left, False, length + 1)
+                dfs(node.right, True, 1)
+            else:
+                dfs(node.right, True, length + 1)
+                dfs(node.left, False, 1)
+
+        dfs(root, True, 0)
+        return best
