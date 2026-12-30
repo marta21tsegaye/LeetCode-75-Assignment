@@ -1,0 +1,15 @@
+class Solution:
+    def maxScore(self, nums1: list[int], nums2: list[int], k: int) -> int:
+        pairs = sorted(zip(nums1, nums2), key=lambda p: -p[1])
+        heap = []
+        total = 0
+        best = 0
+        
+        for a, b in pairs:
+            heapq.heappush(heap, a)
+            total += a
+            if len(heap) > k:
+                total -= heapq.heappop(heap)
+            if len(heap) == k:
+                best = max(best, total * b)
+        return best
